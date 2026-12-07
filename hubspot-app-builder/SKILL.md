@@ -17,7 +17,7 @@ This skill guides the development of full HubSpot apps on the developer platform
 These apply to every HubSpot project. Details, rationale and examples: [`references/best-practices.md`](references/best-practices.md).
 
 1. **Current platform version** (`"platformVersion": "2026.09"`; `hs project create` still defaults to `2026.03`), **CLI 8.16.0+**, and **pinned dependencies**, never `"latest"`.
-2. **UI extensions use `@hubspot/ui-extensions` 1.x** (`1.2.0` with `react` `18.3.1`) and the v1 hooks (`useRecordPropertiesCurrent`, `useRecordAssociationsCurrent`, `useRecordSearch`, `useExtensionApi`).
+2. **UI extensions use `@hubspot/ui-extensions` 1.x** (`1.3.0` with `react` `18.3.1`) and the v1 hooks (`useRecordPropertiesCurrent`, `useRecordAssociationsCurrent`, `useRecordSearch`, `useExtensionApi`).
 3. **Build profiles per environment** (`hs project profile add dev|qa|prod`); develop in **developer test accounts**, never in a client's production portal.
 4. **No secret in front-end code or in the repo.** Secrets go in serverless function secrets or your backend.
 5. **Least-privilege scopes**: only what the code calls; extras go in `optionalScopes` (OAuth only).
@@ -387,7 +387,7 @@ Use CLI 8.16.0+ (8.15.0 minimum for user-level access).
 | Legacy private app (not project-based) | **Not supported** for 2026.09 |
 
 Before and after migrating:
-- **Convert legacy CRM cards to app cards first.** Legacy cards were removed from customer views on November 2, 2026; the migration UI and API end on December 1, 2026.
+- **Convert legacy CRM cards to app cards first.** Legacy cards were removed from customer views on November 2, 2026; the migration UI and API ended on December 1, 2026.
 - The migration overview (written for 2026.03) asks you to **list** an unlisted legacy public app installed in 10 or more accounts before migrating it.
 - `hs app migrate` builds and deploys **Build #1** as a baseline of the pre-migration config; redeploy it to revert later changes. If an existing project is migrated, its original `src/` moves to `archive/`.
 - Features in project source files must then be **managed locally through the project**, not in the app management UI or the previous developer APIs.
@@ -553,8 +553,9 @@ Requires HubSpot CLI **8.2.0+**. Setup is interactive; the standalone mode runs 
 
 ## Available UI Components
 
-Import from `@hubspot/ui-extensions` (stable in 1.2.0):
+Import from `@hubspot/ui-extensions` (stable in 1.3.0):
 - **Layout**: `Flex`, `Stack`, `Inline`, `Box`, `AutoGrid`, `Divider`, `Spacer`, `Tile`
+- **Spacing (since 1.3.0)**: `padding`/`paddingInline`/`paddingBlock` on `Flex`, `Inline`, `Box`, `AutoGrid`, `ButtonRow`; `marginTop`/`marginBottom`/`marginLeft`/`marginRight` on `Button`, `LoadingButton` and form inputs (except `RadioButton`, `ToggleGroup`)
 - **Text/Display**: `Text`, `Heading`, `Link`, `Image`, `Icon`, `Illustration`, `Tag`, `StatusTag`, `List`
 - **Input**: `Input`, `TextArea`, `SearchInput`, `NumberInput`, `CurrencyInput`, `StepperInput`, `DateInput`, `TimeInput`, `Select`, `MultiSelect`, `Checkbox`, `RadioButton`, `Toggle`, `ToggleGroup`
 - **Form**: `Form` (no `FormField`; put `label` + `name` on each input)
@@ -643,7 +644,7 @@ Full example and execution details: [`references/features.md`](references/featur
   "name": "my-card",
   "version": "0.1.0",
   "dependencies": {
-    "@hubspot/ui-extensions": "1.2.0",
+    "@hubspot/ui-extensions": "1.3.0",
     "react": "18.3.1"
   },
   "devDependencies": {
@@ -677,7 +678,7 @@ Requirements for listing on the HubSpot Marketplace. Full details: [`references/
 - **Active installs**: at least **3** active, unique installs in accounts unaffiliated with you, with successful activity in the **past 30 days**. Activity counts OAuth API calls and signed webhook or extension requests. Before listing, the app can be installed in at most 25 accounts.
 - **Scopes**: request only scopes the app uses. Every scope's object must appear in the *Shared data* table; read + write on the same object means **bi-directional**.
 - **Platform version**: apps on a version announced as unsupported can't be listed. Build on `2026.09`.
-- **No classic CRM cards**: unsupported since June 16, 2025, and removed from customer views on **November 2, 2026**. The migration UI and API remain available until **December 1, 2026**. See [`references/migrations.md`](references/migrations.md).
+- **No classic CRM cards**: unsupported since June 16, 2025, and removed from customer views on **November 2, 2026**. The migration UI and API were discontinued on **December 1, 2026**. See [`references/migrations.md`](references/migrations.md).
 - **AI connectors**: an app that mainly connects HubSpot to external generative AI tools must use user-level permissions **or** HubSpot's MCP Server.
 - **App cards** get a technical review. Use the review form, with the production app ID and the build ID installed in the test account.
 - **Agent tools (BETA)** need their own review. On a listed app, builds with unapproved tools fail to deploy.
@@ -762,7 +763,7 @@ logger.error("Error message");
 - **`references/oauth.md`**: OAuth for `oauth` apps: config, install URL, code exchange, token storage and refresh, uninstall, other credentials (static token, service keys, personal access keys), MCP connectors for the remote HubSpot MCP server
 - **`references/scopes.md`**: OAuth scopes by category, granular-scope migration, deprecated scopes, scopes unsupported under user-level access
 - **`references/ui-extensions-sdk.md`**: `hubspot.extend`, context, actions, v1 hooks, formatting and pagination, overlays, logger, 0.x → 1.x migration
-- **`references/ui-components.md`**: props and examples for standard, CRM data, CRM action and app pages components (`@hubspot/ui-extensions` 1.2.0); loading/error/empty pattern
+- **`references/ui-components.md`**: props and examples for standard, CRM data, CRM action and app pages components (`@hubspot/ui-extensions` 1.3.0); loading/error/empty pattern
 - **`references/fetching-data.md`**: `hubspot.fetch()`: differences from native fetch, signature, limits, `permittedUrls`, request metadata and signing, Authorization header, local dev proxy, monitoring
 - **`references/features.md`**: app pages and legacy app home, settings page, serverless functions, app events, app objects and associations, custom workflow actions, agent tools (BETA), webhooks, Webhooks Journal, telemetry
 - **`references/signature-validation.md`**: which requests use v3 or v2, how each is computed, raw-body capture, validation code with Node `crypto` and `@hubspot/api-client`

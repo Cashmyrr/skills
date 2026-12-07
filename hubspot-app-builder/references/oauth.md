@@ -83,6 +83,7 @@ grant_type=authorization_code&code=<CODE>&redirect_uri=<REDIRECT_URI>&client_id=
 
 - **Store tokens per portal**, keyed by `hub_id`. Keep them server-side and encrypted *(Cashmyrr convention)*.
 - Access tokens currently last **30 minutes** (`expires_in: 1800`).
+- **Don't limit token column size.** Access tokens have no defined maximum size, and their size may change. Use an unbounded type (for example `TEXT`, not `VARCHAR(512)`); this replaces the old 512-character recommendation ([manage OAuth tokens](https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens), [November 2026 rollup](https://developers.hubspot.com/changelog/november-2026-rollup)).
 - Refresh with:
 
   ```

@@ -2,7 +2,7 @@
 
 > Official docs: https://developers.hubspot.com/docs/apps/developer-platform/add-features/ui-extensions/ui-components/overview
 >
-> Reference version: `@hubspot/ui-extensions` **1.2.0**. Prop names below come from the package's `.d.ts` files. If a prop isn't listed here, check the component's docs page before using it.
+> Reference version: `@hubspot/ui-extensions` **1.3.0**. Prop names below come from the package's `.d.ts` files. If a prop isn't listed here, check the component's docs page before using it.
 
 ## Import Sources
 
@@ -38,11 +38,11 @@ Shared value types:
 
 | Component | Key Props | Notes |
 |---|---|---|
-| `Flex` | `direction` (`row`/`column`), `gap`, `justify`, `align`, `alignSelf`, `wrap` | Flexbox container |
+| `Flex` | `direction` (`row`/`column`), `gap`, `justify`, `align`, `alignSelf`, `wrap`, padding props | Flexbox container |
 | `Stack` | `gap`, `align`, `justify` | Vertical stack (new in 1.x); use `Flex` for horizontal layouts |
-| `Inline` | `gap`, `justify`, `align` | Horizontal row of inline items |
-| `Box` | `alignSelf`, `flex` | Flex child wrapper. **No `padding`/`margin`** in the stable API |
-| `AutoGrid` | `columnWidth` (required), `gap`, `flexible` | Responsive grid |
+| `Inline` | `gap`, `justify`, `align`, padding props | Horizontal row of inline items |
+| `Box` | `alignSelf`, `flex`, padding props | Flex child wrapper. Padding props since 1.3.0; no margin props |
+| `AutoGrid` | `columnWidth` (required), `gap`, `flexible`, padding props | Responsive grid |
 | `Divider` | `size` | Horizontal rule |
 | `Spacer` | `size` | Empty space |
 | `Tile` | `compact`, `flush` | Bordered container (no `onClick`) |
@@ -59,6 +59,21 @@ Shared value types:
     <Tile>Two</Tile>
   </AutoGrid>
 </Stack>
+```
+
+#### Spacing props (since 1.3.0)
+
+In 1.3.0, padding and margin props moved from the experimental component variants to the stable components. Source: the 1.3.0 `.d.ts` files (`shared.synced/types/components/spacing.synced.d.ts`). The standard component docs pages don't list them yet (unverified there).
+
+- **Padding props** on `Flex`, `Inline`, `Box`, `AutoGrid` and `ButtonRow`: `padding` (all four sides), `paddingInline` (left and right), `paddingBlock` (top and bottom). When `padding` is set, `paddingInline` and `paddingBlock` are ignored. Values: `extra-small`/`xs`, `small`/`sm`, `medium`/`md`, `large`/`lg`, `extra-large`/`xl` (`flush` is not allowed for padding).
+- **Margin props** on `Button`, `LoadingButton`, `Input`, `TextArea`, `SearchInput`, `NumberInput`, `CurrencyInput`, `StepperInput` (inherits from `NumberInput`), `DateInput`, `TimeInput`, `Select`, `MultiSelect`, `Checkbox` and `Toggle`: `marginTop`, `marginBottom`, `marginLeft`, `marginRight`. Same sizes, plus `flush`.
+- `Stack`, `Tile`, `Divider`, `Spacer`, `RadioButton` and `ToggleGroup` have no padding or margin props.
+
+```jsx
+<Flex direction="column" gap="small" padding="medium">
+  <Input name="email" label="Email" marginBottom="small" />
+  <Button type="submit" marginTop="small">Save</Button>
+</Flex>
 ```
 
 ### Text & Display
@@ -214,7 +229,7 @@ All text-like inputs (`Input`, `TextArea`, `SearchInput`, `DateInput`, `TimeInpu
 | `DescriptionList` | `direction` (`row`/`column`) | Children are `<DescriptionListItem label="…">` (no `items` prop) |
 | `Statistics` | `children` | Children are `<StatisticsItem label number>`, optionally containing `<StatisticsTrend value direction="increase"/"decrease" color>` |
 | `ScoreCircle` | `score` (required) | Only prop |
-| `BarChart` / `LineChart` | `data` (rows), `axes` (`{ x: { field, fieldType, label?, format? }, y: { … }, options? }`), `options` (`title`, `showLegend`, `showTooltips`, `showDataLabels`, `colorList`) | `fieldType`: `category`/`linear`/`datetime`. `options.colors` was removed in 1.x; use `colorList`. Since 1.2.0, axis `format` (only on `linear` axes; display only, data unchanged): `{ type: "currency", currencyCode?, precision? }` (ISO 4217 code, portal default currency if omitted), `{ type: "number", precision? }` (thousands separators) or `{ type: "percentage", precision? }` (`0.25` → `25%`); `precision` 0–20. From the 1.2.0 `.d.ts`; charts docs page not checked (unverified) |
+| `BarChart` / `LineChart` | `data` (rows), `axes` (`{ x: { field, fieldType, label?, format? }, y: { … }, options? }`), `options` (`title`, `showLegend`, `showTooltips`, `showDataLabels`, `colorList`) | `fieldType`: `category`/`linear`/`datetime`. `options.colors` was removed in 1.x; use `colorList`. Since 1.2.0, axis `format` (only on `linear` axes; display only, data unchanged): `{ type: "currency", currencyCode?, precision? }` (ISO 4217 code, portal default currency if omitted), `{ type: "number", precision? }` (thousands separators) or `{ type: "percentage", precision? }` (`0.25` → `25%`); `precision` 0–20. From the 1.3.0 `.d.ts`; charts docs page not checked (unverified) |
 
 ```jsx
 <Table bordered paginated pageCount={totalPages} page={page} onPageChange={setPage}>
@@ -313,11 +328,11 @@ Attach them with the `overlay` prop of `Button`, `LoadingButton`, `Link`, `Tag`,
 
 ### Exported but undocumented
 
-`Card`, `FileUpload` and `FileViewer` are exported by 1.2.0 but have no docs page (unverified). Don't use them in production until HubSpot documents them.
+`Card`, `FileUpload` and `FileViewer` are exported by 1.3.0 but have no docs page (unverified). Don't use them in production until HubSpot documents them.
 
 ## CRM Data Components
 
-Import from `@hubspot/ui-extensions/crm`. They are only for **app cards**. Docs: "These components can only be placed in the middle column of CRM records" (`crm.record.tab`). The 1.2.0 types also allow them in `crm.preview` and `helpdesk.sidebar`. They are **never** allowed in `crm.record.sidebar`; in the sidebar, use the record hooks plus standard components.
+Import from `@hubspot/ui-extensions/crm`. They are only for **app cards**. Docs: "These components can only be placed in the middle column of CRM records" (`crm.record.tab`). The 1.3.0 types also allow them in `crm.preview` and `helpdesk.sidebar`. They are **never** allowed in `crm.record.sidebar`; in the sidebar, use the record hooks plus standard components.
 
 | Component | Key Props |
 |---|---|
@@ -373,7 +388,7 @@ Import from `@hubspot/ui-extensions/crm`. They are allowed in app cards. In `crm
 | `PAGE_APP_LINK` | `path` (starts with `/`), optional `external` |
 | `EXTERNAL_URL` | `href` (http/https) |
 
-`OPEN_RECORD_CREATOR_FORM` and `OPEN_WORKFLOW_ENROLLMENT_MODAL` exist in the 1.2.0 types but are not in the docs (unverified).
+`OPEN_RECORD_CREATOR_FORM` and `OPEN_WORKFLOW_ENROLLMENT_MODAL` exist in the 1.3.0 types but are not in the docs (unverified).
 
 ```jsx
 <CrmActionButton
@@ -445,7 +460,7 @@ hubspot.extend<"pages">(() => <PageRouter />);
 
 ## Experimental Components (not for production)
 
-`@hubspot/ui-extensions/experimental` exports `Grid`, `GridItem`, `Center`, `ExpandableText`, `FileInput`, `Iframe`, `MediaObject`, `PieChart` (added in 1.1.0), `SettingsView` and `Stack2`. `SideNav`/`SideNavItem` moved to the stable export in 1.1.0, and the `@hubspot/ui-extensions/experimental/pages` entry point was removed (`PageSideNavItem` is now in `@hubspot/ui-extensions/pages`). It also exports experimental variants of stable components (for example, a `Box`/`Flex` that accept padding props). The package README says experimental components "aren't in a stable API state and aren't yet ready for production use".
+`@hubspot/ui-extensions/experimental` exports `Grid`, `GridItem`, `Center`, `ExpandableText`, `FileInput`, `Iframe`, `MediaObject`, `PieChart` (added in 1.1.0), `SettingsView` and `Stack2`. `SideNav`/`SideNavItem` moved to the stable export in 1.1.0, and the `@hubspot/ui-extensions/experimental/pages` entry point was removed (`PageSideNavItem` is now in `@hubspot/ui-extensions/pages`). It also exports an experimental `Box` variant with extra size props. In 1.3.0 the other experimental variants of stable components (`Flex`, `Inline`, `AutoGrid`, `Button`, the inputs…) were removed, because their padding and margin props are now in the stable components (see [Spacing props](#spacing-props-since-130)). The package README says experimental components "aren't in a stable API state and aren't yet ready for production use".
 
 ## Figma Design Kit
 
