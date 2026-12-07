@@ -24,7 +24,7 @@ Sources are the official HubSpot docs linked at the bottom. Items marked *(Cashm
   ```json
   {
     "dependencies": {
-      "@hubspot/ui-extensions": "1.2.0",
+      "@hubspot/ui-extensions": "1.3.0",
       "react": "18.3.1"
     }
   }
@@ -135,7 +135,8 @@ Rules:
   - The error body names the policy (e.g. `DAILY`). The daily limit resets at midnight in the account's time zone.
   - Treat high-volume `5xx` the same way as `429`.
   - Retry with exponential backoff, jitter and a maximum number of attempts *(Cashmyrr convention — HubSpot does not prescribe an algorithm)*. Never retry immediately in a tight loop.
-- **Prefer date-based API versions** (`/YYYY-MM/` paths, introduced March 30, 2026) for new code. Legacy `v1`–`v4` paths remain supported. Certification requires supported versions of the platform and of every endpoint.
+- **Prefer date-based API versions** (`/YYYY-MM/` paths, introduced March 30, 2026) for new code. Legacy paths are on their way out: `v4` becomes unsupported on **March 30, 2027**, and `v1`–`v3` are enforced as unsupported in **September 2027** (migrate straight to date-based versions, not through `v3`/`v4`). After those dates, Marketplace apps calling them lose certification ([v4 deprecation](https://developers.hubspot.com/changelog/deprecating-support-for-hubspot-v4-apis), [legacy APIs and apps](https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when)). Certification requires supported versions of the platform and of every endpoint.
+- **44 sunset CRM properties are deleted from the API starting March 30, 2027** (for example contact `currentlyinworkflow` and `ownername`, lead `hs_lead_title` → `hs_lead_name`, marketing email `hs_email_type` → `hs_type`, plus several ticket and quote properties). Don't read or write them; the full list is in the [changelog post](https://developers.hubspot.com/changelog/remove-sunset-crm-object-properties-from-the-api).
 
 ## 5. UI extensions (cards, pages, settings)
 
@@ -181,7 +182,7 @@ Rules:
   `useRecordPropertiesCurrent` returns `{ properties, error, isLoading, isRefetching, refetch }`. Property values are `string | null`.
 - **Use the v1 SDK hooks**: `useExtensionApi<'crm.record.tab'>()`, `useRecordPropertiesCurrent`, `useRecordAssociationsCurrent` (`pageSize`) and `useRecordSearch`.
   - Prefer them to the `fetchCrmObjectProperties` action.
-  - The v0 names `useCrmProperties` and `useAssociations` are still exported in 1.2.0 but marked deprecated. Migrate them (see [`migrations.md`](migrations.md)).
+  - The v0 names `useCrmProperties` and `useAssociations` are still exported in 1.3.0 but marked deprecated. Migrate them (see [`migrations.md`](migrations.md)).
 - **Call hooks at component level**, never inside handlers, loops or conditions.
 - **Use `hubspot.fetch()`**, never browser `fetch()`.
   - `body` is a plain object: no `JSON.stringify()`, no manual `Content-Type`.
@@ -285,4 +286,4 @@ Rules:
 - [Serverless functions reference](https://developers.hubspot.com/docs/apps/developer-platform/add-features/serverless-functions/reference)
 - [Webhooks API guide](https://developers.hubspot.com/docs/api-reference/latest/webhooks/guide)
 - [Manage apps in HubSpot (auto-deploy, installs)](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot)
-- `@hubspot/ui-extensions@1.2.0` package types (hook return shapes, component props)
+- `@hubspot/ui-extensions@1.3.0` package types (hook return shapes, component props)
